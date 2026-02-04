@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+}
+
+/* HEART ANIMATION */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.8;
+}
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);opacity:1;}
+100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+/* BOX */
+.box{
+background:#ffffffdd;
+padding:30px;
+border-radius:20px;
+text-align:center;
+z-index:2;
+}
+h2{color:#d6336c;}
+
+button{
+font-size:18px;
+padding:10px 22px;
+margin:10px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+#yes{background:#ff4d6d;color:white;}
+#no{background:#adb5bd;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Will you be my Valentine, <b>PRIYUUU 🌷</b>? 💖</h2>
+<button id="yes">Yes 💕</button>
+<button id="no">No 😅</button>
+</div>
+
+<script>
+// No button bhagta hai 😆
+const no=document.getElementById("no");
+no.onmouseover=()=>{
+no.style.position="absolute";
+no.style.left=Math.random()*80+"%";
+no.style.top=Math.random()*80+"%";
+};
+
+// Yes click
+document.getElementById("yes").onclick=()=>{
+document.body.innerHTML="<h1 style='color:white;text-align:center;margin-top:40vh'>Yayyy! 💖🥰</h1>";
+};
+
+// Flying hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
